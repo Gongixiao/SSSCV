@@ -1,0 +1,80 @@
+\documentclass[tikz,border=1.5pt]{standalone}
+\usepackage{times,amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\definecolor{sea}{HTML}{0F64A5}
+\definecolor{ochre}{HTML}{BC4A0C}
+\definecolor{grid}{HTML}{D1DCE5}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,every node/.style={font=\fontsize{9.35}{11}\selectfont,text=black,inner sep=1pt}]
+\draw[grid,line width=.45pt] (0.00000,6.00000)--(295.00000,6.00000);
+\node[anchor=east] at (-3.0000,6.0000) {0};
+\draw[grid,line width=.45pt] (0.00000,26.60000)--(295.00000,26.60000);
+\node[anchor=east] at (-3.0000,26.6000) {20};
+\draw[grid,line width=.45pt] (0.00000,47.20000)--(295.00000,47.20000);
+\node[anchor=east] at (-3.0000,47.2000) {40};
+\draw[grid,line width=.45pt] (0.00000,67.80000)--(295.00000,67.80000);
+\node[anchor=east] at (-3.0000,67.8000) {60};
+\draw[grid,line width=.45pt] (0.00000,88.40000)--(295.00000,88.40000);
+\node[anchor=east] at (-3.0000,88.4000) {80};
+\draw[grid,line width=.45pt] (0.00000,109.00000)--(295.00000,109.00000);
+\node[anchor=east] at (-3.0000,109.0000) {100};
+\node[rotate=90,font=\fontsize{9.65}{11}\selectfont] at (-26.0000,57.5000) {Rate (\%)};
+\node[font=\fontsize{9.65}{11}\selectfont] at (147.5000,-22.0000) {Spike scale $v_0$};
+\draw[black,line width=.45pt] (8.00000,0.00000)--(8.00000,-2.40000);
+\node[font=\fontsize{9.0}{10}\selectfont] at (8.0000,-9.0000) {0.0001};
+\draw[black,line width=.45pt] (47.85714,0.00000)--(47.85714,-2.40000);
+\node[font=\fontsize{9.0}{10}\selectfont] at (47.8571,-9.0000) {0.0002};
+\draw[black,line width=.45pt] (87.71429,0.00000)--(87.71429,-2.40000);
+\node[font=\fontsize{9.0}{10}\selectfont] at (87.7143,-9.0000) {0.0006};
+\draw[black,line width=.45pt] (127.57143,0.00000)--(127.57143,-2.40000);
+\node[font=\fontsize{9.0}{10}\selectfont] at (127.5714,-9.0000) {0.0014};
+\draw[black,line width=.45pt] (167.42857,0.00000)--(167.42857,-2.40000);
+\node[font=\fontsize{9.0}{10}\selectfont\bfseries] at (167.4286,-9.0000) {0.0035};
+\draw[black,line width=.45pt] (207.28571,0.00000)--(207.28571,-2.40000);
+\node[font=\fontsize{9.0}{10}\selectfont] at (207.2857,-9.0000) {0.0085};
+\draw[black,line width=.45pt] (247.14286,0.00000)--(247.14286,-2.40000);
+\node[font=\fontsize{9.0}{10}\selectfont] at (247.1429,-9.0000) {0.0206};
+\draw[black,line width=.45pt] (287.00000,0.00000)--(287.00000,-2.40000);
+\node[font=\fontsize{9.0}{10}\selectfont] at (287.0000,-9.0000) {0.0500};
+\draw[black,line width=.55pt] (0.00000,129.00000)--(0.00000,0.00000)--(295.00000,0.00000);
+\draw[black!72,line width=.8pt,dash pattern=on 3pt off 2.8pt] (167.42857,0.00000)--(167.42857,130.00000);
+\node[] at (167.4286,138.0000) {\textbf{Minimum mean BIC}};
+\node[] at (67.7857,119.0000) {100\% (first five scales)};
+\node[] at (227.2143,119.0000) {99.75\%};
+\node[anchor=east] at (286.0000,84.0000) {88.5\%};
+\node[] at (79.0000,17.0000) {0\% at all eight scales};
+\draw[sea,line width=1.22pt] (8.00000,109.00000)--(47.85714,109.00000)--(87.71429,109.00000)--(127.57143,109.00000)--(167.42857,109.00000)--(207.28571,108.74250)--(247.14286,108.74250)--(287.00000,97.15500);
+\fill[sea] (8.00000,109.00000) circle[radius=2.45pt];
+\fill[sea] (47.85714,109.00000) circle[radius=2.45pt];
+\fill[sea] (87.71429,109.00000) circle[radius=2.45pt];
+\fill[sea] (127.57143,109.00000) circle[radius=2.45pt];
+\fill[sea] (167.42857,109.00000) circle[radius=2.45pt];
+\draw[sea,line width=.95pt] (207.28571,108.48500)--(207.28571,109.00000);
+\draw[sea,line width=.94pt] (203.28571,108.48500)--(211.28571,108.48500);
+\draw[sea,line width=.94pt] (203.28571,109.00000)--(211.28571,109.00000);
+\fill[sea] (207.28571,108.74250) circle[radius=2.45pt];
+\draw[sea,line width=.95pt] (247.14286,108.48500)--(247.14286,109.00000);
+\draw[sea,line width=.94pt] (243.14286,108.48500)--(251.14286,108.48500);
+\draw[sea,line width=.94pt] (243.14286,109.00000)--(251.14286,109.00000);
+\fill[sea] (247.14286,108.74250) circle[radius=2.45pt];
+\draw[sea,line width=.95pt] (287.00000,95.54213)--(287.00000,98.76787);
+\draw[sea,line width=.94pt] (283.00000,95.54213)--(291.00000,95.54213);
+\draw[sea,line width=.94pt] (283.00000,98.76787)--(291.00000,98.76787);
+\fill[sea] (287.00000,97.15500) circle[radius=2.45pt];
+\draw[sea,line width=1.22pt] (201.00000,78.10000)--(225.00000,78.10000);
+\fill[sea] (213.00000,78.10000) circle[radius=2.45pt];
+\node[anchor=west,font=\bfseries\fontsize{9.85}{11}\selectfont] at (231.0000,78.1000) {TPR};
+\draw[ochre,line width=1.22pt] (8.00000,6.00000)--(47.85714,6.00000)--(87.71429,6.00000)--(127.57143,6.00000)--(167.42857,6.00000)--(207.28571,6.00000)--(247.14286,6.00000)--(287.00000,6.00000);
+\fill[ochre] (5.85000,3.85000) rectangle (10.15000,8.15000);
+\fill[ochre] (45.70714,3.85000) rectangle (50.00714,8.15000);
+\fill[ochre] (85.56429,3.85000) rectangle (89.86429,8.15000);
+\fill[ochre] (125.42143,3.85000) rectangle (129.72143,8.15000);
+\fill[ochre] (165.27857,3.85000) rectangle (169.57857,8.15000);
+\fill[ochre] (205.13571,3.85000) rectangle (209.43571,8.15000);
+\fill[ochre] (244.99286,3.85000) rectangle (249.29286,8.15000);
+\fill[ochre] (284.85000,3.85000) rectangle (289.15000,8.15000);
+\draw[ochre,line width=1.22pt] (201.00000,57.50000)--(225.00000,57.50000);
+\fill[ochre] (210.85000,55.35000) rectangle (215.15000,59.65000);
+\node[anchor=west,font=\bfseries\fontsize{9.85}{11}\selectfont] at (231.0000,57.5000) {FDR};
+\end{tikzpicture}
+\end{document}

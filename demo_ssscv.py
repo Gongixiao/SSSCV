@@ -1,35 +1,29 @@
-from __future__ import annotations
+"""Small, deterministic variable selection and regression example."""
+from pathlib import Path
+import sys
+import os
+
+for key in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ[key] = "1"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np
-from SSSCV import SSSCVConfig, draw_simulation, evaluation, rmse, train
+from SSSCV import Standardizer, fit, predict, rmse
+
+
+def main():
+    rng = np.random.default_rng(2026)
+    x = rng.normal(size=(300, 20))
+    y = x[:, 0] + x[:, 1] + (x[:, 2] - 1) ** 2 - 2 * np.sin(x[:, 3]) + rng.normal(0, 0.1, len(x))
+    train, valid, test = slice(0, 160), slice(160, 220), slice(220, None)
+    scale = Standardizer(x[train], y[train])
+    X, Y = scale.x(x), scale.y(y)
+    model = fit(X[train], Y[train], X[valid], Y[valid], k=32, seed=42)
+    pred = scale.inv_y(predict(model, X[train], Y[train], X[test], k=64))
+    print("True inputs (one-based):     1 2 3 4")
+    print("Selected inputs (one-based):", *(model.selected + 1))
+    print("Spike scale:", model.v0)
+    print("Test RMSE: %.6f" % rmse(pred, y[test]))
 
 
 if __name__ == "__main__":
-    y_train, X_train, f_train, active = draw_simulation.experiment1(n=160, p=40, noise_sd=0.10, seed=1)
-    y_val, X_val, f_val, _ = draw_simulation.experiment1(n=80, p=40, noise_sd=0.10, seed=2)
-    y_test, X_test, f_test, _ = draw_simulation.experiment1(n=120, p=40, noise_sd=0.10, seed=3)
-    k, k_scores = train.select_k(y_train, X_train, y_val, X_val, k_grid=[8, 16, 24, 32])
-
-    config = SSSCVConfig(
-        k=k,
-        v0_grid=(1e-4, 5e-4, 1e-3, 5e-3, 1e-2),
-        em_steps=4,
-        gradient_steps=5,
-        minibatch=32,
-        learning_rate=0.02,
-        seed=2026,
-    )
-    result = train.model(y_train, X_train, config=config, standardize=True)
-    y_pred = evaluation.predict(result, X_test)
-    pruned = train.validation_prune(result, X_val, y_val)
-
-    print("True active variables:        ", active.tolist())
-    print("Selected k:                   ", k)
-    print("Raw PIP-selected variables:   ", result.selected().tolist())
-    print("Validation-pruned variables:  ", pruned.tolist())
-    print("Selected v0:                  ", result.v0)
-    print("Test response RMSE:           ", round(rmse(y_pred, y_test), 4))
-    print("Test latent-function RMSE:    ", round(rmse(y_pred, f_test), 4))
-    print("Top 10 PIPs:")
-    top = np.argsort(-result.pip)[:10]
-    for j in top:
-        print(f"  variable {j:2d}: PIP={result.pip[j]:.3f}, theta={result.theta[j]:.3f}")
+    main()

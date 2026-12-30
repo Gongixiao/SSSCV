@@ -1,0 +1,121 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{times,amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\definecolor{ink}{HTML}{000000}
+\definecolor{sea}{HTML}{0F64A5}
+\definecolor{ochre}{HTML}{BC4A0C}
+\definecolor{grid}{HTML}{CDDAE3}
+\begin{document}
+\begin{tikzpicture}[x=266pt,y=15.7pt,every node/.style={font=\fontsize{9.35}{11.0}\selectfont,text=black,inner sep=1pt}]
+\draw[ink!65,line width=.55pt] (-.413,10.65)--(.815,10.65);
+\node[anchor=west] at (-.41,10.05) {\bfseries Design};
+\node at (-.094,10.05) {\bfseries Setting};
+\foreach \t in {0.2,0.4,0.6,0.8}{
+\draw[grid,line width=.4pt] (\t,9.5)--(\t,-.5);
+\node at (\t,-1.03) {\t};}
+\draw[ink!75,line width=.55pt] (0,9.5)--(0,-.5);
+\node at (0,-1.03) {0};
+\foreach \t in {9.5,6.5,3.5,-.5}{\draw[ink!42,line width=.43pt] (-.413,\t)--(.815,\t);}
+\draw[sea,line width=1pt] (.047,10.06)--(.124,10.06);
+\fill[sea] (.0855,10.06) circle[radius=2.5pt];
+\node[anchor=west] at (.14,10.06) {SSVGP $-$ SSSCV};
+\draw[ochre,line width=1pt] (.466,10.06)--(.543,10.06);
+\node[fill=ochre,minimum size=4.4pt] at (.5045,10.06) {};
+\node[anchor=west] at (.559,10.06) {CV $-$ SSSCV};
+\node[anchor=west] at (-.41,8) {Exp.~1, $t_3$};
+\node[anchor=west] at (-.41,5) {Exp.~2, $t_3$};
+\node[anchor=west,align=left] at (-.41,1.5) {Gaussian\\contamination};
+\node at (.4,-1.95) {Paired reduction in test $\mathrm{RMSE}_f$};
+
+\node at (-.094,9) {200};
+\draw[sea,line width=1pt] (0.2385181,9.17)--(0.3714924,9.17);
+\draw[sea,line width=.78pt] (0.2385181,9.05)--(0.2385181,9.29);
+\draw[sea,line width=.78pt] (0.3714924,9.05)--(0.3714924,9.29);
+\fill[sea] (0.3050053,9.17) circle[radius=2.5pt];
+\draw[ochre,line width=1pt] (0.4196352,8.83)--(0.5151350,8.83);
+\draw[ochre,line width=.78pt] (0.4196352,8.71)--(0.4196352,8.95);
+\draw[ochre,line width=.78pt] (0.5151350,8.71)--(0.5151350,8.95);
+\node[fill=ochre,minimum size=4.4pt] at (0.4673851,8.83) {};
+\node at (-.094,8) {300};
+\draw[sea,line width=1pt] (0.1903147,8.17)--(0.3078588,8.17);
+\draw[sea,line width=.78pt] (0.1903147,8.05)--(0.1903147,8.29);
+\draw[sea,line width=.78pt] (0.3078588,8.05)--(0.3078588,8.29);
+\fill[sea] (0.2490868,8.17) circle[radius=2.5pt];
+\draw[ochre,line width=1pt] (0.4483404,7.83)--(0.5358407,7.83);
+\draw[ochre,line width=.78pt] (0.4483404,7.71)--(0.4483404,7.95);
+\draw[ochre,line width=.78pt] (0.5358407,7.71)--(0.5358407,7.95);
+\node[fill=ochre,minimum size=4.4pt] at (0.4920905,7.83) {};
+\node at (-.094,7) {500};
+\draw[sea,line width=1pt] (0.0618311,7.17)--(0.1578853,7.17);
+\draw[sea,line width=.78pt] (0.0618311,7.05)--(0.0618311,7.29);
+\draw[sea,line width=.78pt] (0.1578853,7.05)--(0.1578853,7.29);
+\fill[sea] (0.1098582,7.17) circle[radius=2.5pt];
+\draw[ochre,line width=1pt] (0.4078289,6.83)--(0.4788678,6.83);
+\draw[ochre,line width=.78pt] (0.4078289,6.71)--(0.4078289,6.95);
+\draw[ochre,line width=.78pt] (0.4788678,6.71)--(0.4788678,6.95);
+\node[fill=ochre,minimum size=4.4pt] at (0.4433484,6.83) {};
+\node at (-.094,6) {200};
+\draw[sea,line width=1pt] (0.3143949,6.17)--(0.4278870,6.17);
+\draw[sea,line width=.78pt] (0.3143949,6.05)--(0.3143949,6.29);
+\draw[sea,line width=.78pt] (0.4278870,6.05)--(0.4278870,6.29);
+\fill[sea] (0.3711410,6.17) circle[radius=2.5pt];
+\draw[ochre,line width=1pt] (0.4620516,5.83)--(0.5200398,5.83);
+\draw[ochre,line width=.78pt] (0.4620516,5.71)--(0.4620516,5.95);
+\draw[ochre,line width=.78pt] (0.5200398,5.71)--(0.5200398,5.95);
+\node[fill=ochre,minimum size=4.4pt] at (0.4910457,5.83) {};
+\node at (-.094,5) {300};
+\draw[sea,line width=1pt] (0.2003745,5.17)--(0.3147971,5.17);
+\draw[sea,line width=.78pt] (0.2003745,5.05)--(0.2003745,5.29);
+\draw[sea,line width=.78pt] (0.3147971,5.05)--(0.3147971,5.29);
+\fill[sea] (0.2575858,5.17) circle[radius=2.5pt];
+\draw[ochre,line width=1pt] (0.4458165,4.83)--(0.5044708,4.83);
+\draw[ochre,line width=.78pt] (0.4458165,4.71)--(0.4458165,4.95);
+\draw[ochre,line width=.78pt] (0.5044708,4.71)--(0.5044708,4.95);
+\node[fill=ochre,minimum size=4.4pt] at (0.4751437,4.83) {};
+\node at (-.094,4) {500};
+\draw[sea,line width=1pt] (0.0630905,4.17)--(0.1566141,4.17);
+\draw[sea,line width=.78pt] (0.0630905,4.05)--(0.0630905,4.29);
+\draw[sea,line width=.78pt] (0.1566141,4.05)--(0.1566141,4.29);
+\fill[sea] (0.1098523,4.17) circle[radius=2.5pt];
+\draw[ochre,line width=1pt] (0.3813538,3.83)--(0.4502411,3.83);
+\draw[ochre,line width=.78pt] (0.3813538,3.71)--(0.3813538,3.95);
+\draw[ochre,line width=.78pt] (0.4502411,3.71)--(0.4502411,3.95);
+\node[fill=ochre,minimum size=4.4pt] at (0.4157975,3.83) {};
+\node at (-.094,3) {(0.05, 3)};
+\draw[sea,line width=1pt] (0.0731322,3.17)--(0.1183911,3.17);
+\draw[sea,line width=.78pt] (0.0731322,3.05)--(0.0731322,3.29);
+\draw[sea,line width=.78pt] (0.1183911,3.05)--(0.1183911,3.29);
+\fill[sea] (0.0957617,3.17) circle[radius=2.5pt];
+\draw[ochre,line width=1pt] (0.2461147,2.83)--(0.2871658,2.83);
+\draw[ochre,line width=.78pt] (0.2461147,2.71)--(0.2461147,2.95);
+\draw[ochre,line width=.78pt] (0.2871658,2.71)--(0.2871658,2.95);
+\node[fill=ochre,minimum size=4.4pt] at (0.2666403,2.83) {};
+\node at (-.094,2) {(0.10, 3)};
+\draw[sea,line width=1pt] (0.0979221,2.17)--(0.1652483,2.17);
+\draw[sea,line width=.78pt] (0.0979221,2.05)--(0.0979221,2.29);
+\draw[sea,line width=.78pt] (0.1652483,2.05)--(0.1652483,2.29);
+\fill[sea] (0.1315852,2.17) circle[radius=2.5pt];
+\draw[ochre,line width=1pt] (0.3184048,1.83)--(0.3582229,1.83);
+\draw[ochre,line width=.78pt] (0.3184048,1.71)--(0.3184048,1.9500000000000002);
+\draw[ochre,line width=.78pt] (0.3582229,1.71)--(0.3582229,1.9500000000000002);
+\node[fill=ochre,minimum size=4.4pt] at (0.3383139,1.83) {};
+\node at (-.094,1) {(0.20, 3)};
+\draw[sea,line width=1pt] (0.1786870,1.17)--(0.2572574,1.17);
+\draw[sea,line width=.78pt] (0.1786870,1.0499999999999998)--(0.1786870,1.29);
+\draw[sea,line width=.78pt] (0.2572574,1.0499999999999998)--(0.2572574,1.29);
+\fill[sea] (0.2179722,1.17) circle[radius=2.5pt];
+\draw[ochre,line width=1pt] (0.4346265,0.83)--(0.4654461,0.83);
+\draw[ochre,line width=.78pt] (0.4346265,0.71)--(0.4346265,0.95);
+\draw[ochre,line width=.78pt] (0.4654461,0.71)--(0.4654461,0.95);
+\node[fill=ochre,minimum size=4.4pt] at (0.4500363,0.83) {};
+\node at (-.094,0) {(0.20, 5)};
+\draw[sea,line width=1pt] (0.6533354,0.17)--(0.7783087,0.17);
+\draw[sea,line width=.78pt] (0.6533354,0.05000000000000002)--(0.6533354,0.29000000000000004);
+\draw[sea,line width=.78pt] (0.7783087,0.05000000000000002)--(0.7783087,0.29000000000000004);
+\fill[sea] (0.7158221,0.17) circle[radius=2.5pt];
+\draw[ochre,line width=1pt] (0.5308818,-0.17)--(0.6194540,-0.17);
+\draw[ochre,line width=.78pt] (0.5308818,-0.29000000000000004)--(0.5308818,-0.05000000000000002);
+\draw[ochre,line width=.78pt] (0.6194540,-0.29000000000000004)--(0.6194540,-0.05000000000000002);
+\node[fill=ochre,minimum size=4.4pt] at (0.5751679,-0.17) {};
+\end{tikzpicture}
+\end{document}
